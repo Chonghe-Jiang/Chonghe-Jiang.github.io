@@ -1,5 +1,10 @@
 # Newest first. Dates use only the precision supported by the source.
 # Personal milestones were confirmed by Chonghe on 2026-10-28.
+- date: "2026-11-21"
+  kind: challenge
+  text: >-
+    The [**FrontierOR Challenge**](https://frontieror-challenge.com/), which I co-organize, is now live!
+  source: https://frontieror-challenge.com/; co-organizer role confirmed by Chonghe, 2026-11-21
 - date: "2026-10-28"
   kind: conference
   text: >-

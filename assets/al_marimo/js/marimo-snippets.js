@@ -183,9 +183,9 @@ document.addEventListener("DOMContentLoaded", function() {
   marimoFrames.forEach(marimoFrame => {
     // Merge data attribute config with global iframeSettings.
     const iframeConfig = overrideSettingsWithDataAttributes(marimoFrame, iframeSettings);
-
+    
     console.log("marimoFrame", marimoFrame);
-
+    
     const cells = Array.from(marimoFrame.children).map((element) => {
       const allClassNames = Array.from(element.classList).concat(
         Array.from(element.getElementsByTagName("*")).flatMap(el => Array.from(el.classList))

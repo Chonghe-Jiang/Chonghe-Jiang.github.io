@@ -1,4 +1,8 @@
+# year: publication (venue) year, used for the homepage year groups.
+# date: first public version (arXiv, SSRN, talk); orders papers within a year.
 - key: thoughtspace
+  date: "2026-10-05"
+  year: 2026
   category: self_improving
   short_title: Guidance-TTT
   title: "Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries"
@@ -23,6 +27,8 @@
   code: https://github.com/Human-Agent-Society/reef/tree/guidance-ttt-support
   group: agents
 - key: coral
+  date: "2026-04-02"
+  year: 2026
   category: self_improving
   short_title: CORAL
   title: "CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery"
@@ -52,6 +58,8 @@
   code: https://github.com/Human-Agent-Society/CORAL
   group: agents
 - key: probelowrank
+  date: "2025-02-06"
+  year: 2025
   category: llm_optimization
   short_title: FLORAIN
   title: Probe-Free Low-Rank Activation Intervention
@@ -67,6 +75,8 @@
   figure_alt: "FLORAIN geometry: constructing desirable activation targets using global and question-specific directions."
   group: optimization_for_llm
 - key: alphaopt
+  date: "2025-10-21"
+  year: 2026
   category: llm_optimization
   short_title: AlphaOPT
   title: "AlphaOPT: Formulating Optimization Programs with Self-Improving LLM Experience Library"
@@ -96,6 +106,8 @@
   group: llm_for_optimization
   focus: Improving optimization modeling
 - key: frontieror
+  date: "2026-05-25"
+  year: 2026
   category: llm_optimization
   short_title: FrontierOR
   title: "FrontierOR: Benchmarking LLMs’ Capacity for Efficient Algorithm Design in Large-Scale Optimization"
@@ -134,6 +146,9 @@
   group: llm_for_optimization
   focus: Beyond modeling · Algorithm efficiency
 - key: mphil_thesis
+  date: "2025-07-01"
+  year: 2025
+  hide_on_home: true
   category: optimization
   short_title: M.Phil. Thesis
   title: First-order Algorithms for Computational Economics
@@ -145,6 +160,8 @@
   link_label: thesis
   group: markets
 - key: fisher
+  date: "2025-10-09"
+  year: 2025
   category: optimization
   short_title: Fisher Market Equilibrium
   title: Accelerated Price Adjustment for Fisher Markets with Exact Recovery of Competitive Equilibrium
@@ -162,6 +179,8 @@
   code: https://github.com/Chonghe-Jiang/Goods_ATM
   group: markets
 - key: chores
+  date: "2024-10-05"
+  year: 2024
   category: optimization
   short_title: Chores Equilibrium
   title: "Computing Competitive Equilibrium for Chores: Linear Convergence and Lightweight Iteration"
@@ -179,6 +198,8 @@
   code: https://github.com/Chonghe-Jiang/Chores_DCA_SGR
   group: markets
 - key: gets
+  date: "2024-10-12"
+  year: 2025
   category: optimization
   short_title: GETS
   title: "GETS: Ensemble Temperature Scaling for Calibration in Graph Neural Networks"
@@ -198,6 +219,8 @@
   group: structured_data
   focus: Networks · Uncertainty calibration
 - key: riskbudget
+  date: "2026-09-01"
+  year: 2026
   category: optimization
   title: Optimized Risk-Budget Allocation for Safe Approximations of Joint Chance Constraints
   authors:
@@ -205,9 +228,8 @@
     - Zhekai Li*
     - Elenna Dugundji
     - Jinhua Zhao
-  venue: Working paper · 2026
+  venue: Submitted
   url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7371978
-  working: true
   group: structured_data
   short_title: Joint Chance Constraints
   focus: Networks · Uncertainty allocation
@@ -217,13 +239,15 @@
   description: Jointly optimizes decisions and individual risk budgets to reduce conservatism while preserving the safety guarantees of joint
     chance-constraint approximations.
 - key: hankel
+  date: "2026-07-29"
+  year: 2026
   category: optimization
   title: Interpretable Time Series Imputation via Hankel Lifting and Robust Regularization
   authors:
     - Chonghe Jiang
     - Xinyu Chen
     - Jinhua Zhao
-  venue: TSL 2026 · Short version
+  venue: TSL 2026 · Short version; Submitted
   group: structured_data
   short_title: Time Series Imputation
   focus: Time series · Missing data
@@ -232,6 +256,9 @@
     with robust regularization. The series is illustrative."
   description: Combines Hankel lifting and robust regularization for interpretable reconstruction of incomplete time series.
 - key: quantization
+  date: "2026-09-02"
+  year: 2026
+  topic: llm_optimization
   category: working_papers
   title: Reshaping Activation Geometry for Low-Bit LLM Quantization
   collaborators:
@@ -242,18 +269,23 @@
   working: true
   group: working_papers
 - key: bus
-  category: working_papers
+  date: "2026-09-02"
+  year: 2026
+  category: optimization
   title: "Joint Bus Trip Scheduling and Vehicle Assignment: A Scalable Iterative Framework for Time-Dependent Travel Times"
-  collaborators:
-    - Yuhan Tang
-    - Charlie Liu
+  authors:
+    - Yuhan Tang*
+    - Charlie Liu*
+    - Chonghe Jiang*
     - Alexandre Jacquillat
     - Haris Koutsopoulos
     - Jinhua Zhao
-  venue: Working paper · To be submitted
-  working: true
-  group: working_papers
+  venue: Submitted
+  group: structured_data
 - key: qcqp
+  date: "2026-09-01"
+  year: 2026
+  topic: optimization
   category: working_papers
   title: "Bridging Convex and Nonconvex Approaches: Geodesic Strong Convexity of QCQPs from Tightness and Strict Complementarity of SDR"
   collaborators:

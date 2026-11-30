@@ -9,7 +9,7 @@ I am a PhD student at [MIT IDSS](https://idss.mit.edu/) with [Prof. Jinhua Zhao]
 
 Before relocating to Cambridge, I spent two years in Hong Kong and received my M.Phil in Operations Research from [the Chinese University of Hong Kong (CUHK)](https://www.cuhk.edu.hk/) under [Prof. Anthony Man-Cho So](https://www1.se.cuhk.edu.hk/~manchoso/) and [Prof. Viet Anh Nguyen](https://www.vietanhnguyen.net/). I obtained my bachelor’s degree in Mathematics (2019-2023) from Tongji University.
 
-I now study how **LLMs acquire and internalize knowledge as they improve themselves**.
+I now study how LLMs acquire and internalize knowledge as they improve themselves.
 
 <!-- research-background -->
 

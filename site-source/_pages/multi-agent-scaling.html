@@ -6,14 +6,18 @@ permalink: /blog/multi-agent-scaling/
 research_blog: true
 ---
 
-{% assign series = site.data.writing_series | where: 'id', 'multi-agent-scaling' | first %} {% assign entries = site.posts | where: 'series',
-series.id | sort: 'series_order' %}
-<section class="writing-index writing-series-page" aria-labelledby="series-title">
-  <header class="writing-header">
-    <a class="essay-back" href="{{ '/blog/' | relative_url }}">← All writing</a>
-    <h1 id="series-title">{{ series.title }}</h1>
-    <p>{{ series.description }}</p>
-  </header>
-  {% assign entry = entries | first %}
-  <a class="essay-read" href="{{ entry.url | relative_url }}">Read the article <span aria-hidden="true">→</span></a>
-</section>
+{% assign series = site.data.writing_series | where: 'id', 'multi-agent-scaling' | first %}
+{% assign entries = site.posts | where: 'series', series.id | sort: 'series_order' %}
+<div class="writing-index">
+  <div id="toptitle">
+    <h1>{{ series.title }}</h1>
+    <div id="subtitle">{{ series.description }}</div>
+  </div>
+  <p><a href="{{ '/blog/' | relative_url }}">← All writing</a></p>
+  <ul class="post-list">
+    {% for entry in entries %}
+      <li><p><a href="{{ entry.url | relative_url }}"><b>{{ entry.title }}</b></a><br>
+      <i>{{ entry.date | date: '%B %-d, %Y' }}</i> · {{ entry.description }}</p></li>
+    {% endfor %}
+  </ul>
+</div>

@@ -2,28 +2,27 @@
 layout: default
 ---
 <div class="research-post">
-  <header class="essay-header">
-    <a class="essay-back" href="{{ page.back_url | default: '/blog/' | relative_url }}">← {{ page.back_label | default: 'All writing' }}</a>
-    <p class="essay-eyebrow">{{ page.date | date: '%B %d, %Y' }}</p>
-    <h1>{{ page.title | replace: 'Post-Training', '<span class="title-nowrap">Post-Training</span>' }}</h1>
-    <p class="essay-deck">{{ page.description }}</p>
-    <div class="essay-byline">
-      <span>Chonghe Jiang</span><span>{{ content | number_of_words | divided_by: 220 | plus: 1 }} min read</span>
+  <div id="toptitle" class="essay-title">
+    <h1>{{ page.title }}</h1>
+    <div id="subtitle">
+      Chonghe Jiang · {{ page.date | date: '%B %-d, %Y' }} · {{ content | number_of_words | divided_by: 220 | plus: 1 }} min read
     </div>
-  </header>
-  <div class="essay-grid">
-    <aside class="essay-sidebar">
-      <nav aria-label="Article contents" class="essay-toc">
-        <span class="toc-label">On this page</span>
-        {% for section in page.sections %}
-          <a href="#{{ section.id }}">{{ section.title }}</a>
-        {% endfor %}
-      </nav>
-    </aside>
-    <article class="essay-body" id="article-body">{{ content }}</article>
   </div>
-  <footer class="essay-end">
-    <a href="{{ page.back_url | default: '/blog/' | relative_url }}">← {{ page.back_label | default: 'Back to writing' }}</a
-    ><span>Questions or comments? <a href="mailto:chonghej@mit.edu">Email me</a></span>
-  </footer>
+  <p class="essay-crumb"><a href="{{ page.back_url | default: '/blog/' | relative_url }}">← {{ page.back_label | default: 'All writing' }}</a></p>
+  {% if page.description %}<p class="essay-deck"><i>{{ page.description }}</i></p>{% endif %}
+  {% if page.sections %}
+    <nav aria-label="Article contents" class="essay-toc">
+      <span class="toc-label">Contents</span>
+      <ol>
+        {% for section in page.sections %}
+          <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  {% endif %}
+  <article class="essay-body" id="article-body">{{ content }}</article>
+  <p class="essay-end">
+    <a href="{{ page.back_url | default: '/blog/' | relative_url }}">← {{ page.back_label | default: 'Back to writing' }}</a>
+    · Questions or comments? <a href="mailto:chonghej@mit.edu">Email me</a>.
+  </p>
 </div>

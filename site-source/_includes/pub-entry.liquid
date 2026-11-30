@@ -1,0 +1,35 @@
+<div class="pub"{% if include.anchor %} id="featured-{{ paper.key }}"{% endif %}>
+  <div class="pub-body">
+    <span class="pub-title">{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</span><br>
+    {% if paper.collaborators %}
+      With {{ paper.collaborators | join: ', ' }}<br>
+    {% elsif paper.authors %}
+      {%- assign shown = 6 -%}
+      {%- assign me_index = -1 -%}
+      {%- for author in paper.authors -%}{%- if author contains 'Chonghe Jiang' -%}{%- assign me_index = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {%- for author in paper.authors limit: shown -%}
+        {%- if author contains 'Chonghe Jiang' -%}<b>{{ author }}</b>{%- else -%}{{ author }}{%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+      {%- if paper.authors.size > shown -%}
+        {%- assign hidden_count = paper.authors.size | minus: shown -%}
+        {%- if me_index >= shown -%}
+          {%- assign hidden_count = hidden_count | minus: 1 -%}
+          <span class="authors-collapsed">, …, <b>{{ paper.authors[me_index] }}</b></span>
+        {%- endif -%}
+        <span class="more-authors" hidden>, {% for author in paper.authors offset: shown -%}
+          {%- if author contains 'Chonghe Jiang' -%}<b>{{ author }}</b>{%- else -%}{{ author }}{%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}</span>
+        {%- if hidden_count > 0 %}
+        <button type="button" class="more-authors-toggle" data-more="and {{ hidden_count }} more" data-less="show fewer">and {{ hidden_count }} more</button>
+        {%- endif -%}
+      {%- endif %}
+      <br>
+    {% endif %}
+    <i>{{ paper.venue }}</i>.
+    {% if paper.url %}[<a href="{{ paper.url }}">{{ paper.link_label | default: 'paper' }}</a>]{% endif %}
+    {% if paper.code %}[<a href="{{ paper.code }}">code</a>]{% endif %}
+    {% if paper.award %}<br><i>{{ paper.award }}</i>{% endif %}
+  </div>
+</div>

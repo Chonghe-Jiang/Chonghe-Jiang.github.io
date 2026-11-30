@@ -1,24 +1,8 @@
 <!doctype html>
-{%- comment -%}
-  al_rtl owns the language and direction attributes when it is installed, because
-  `dir` has to sit on <html> for the browser's bidi handling, CSS logical
-  properties and Tailwind's rtl: variant to apply to the whole document.
-
-  Captured into a variable rather than wrapping the <html> tag in a conditional:
-  a conditional there stops the tag being a single static element, and Prettier
-  then re-indents the entire document body. The guard keeps this parse-safe —
-  without the plugin the tag does not exist and Liquid fails on every page.
-{%- endcomment -%}
-{%- capture html_attributes -%}
-  {%- if site.plugins contains 'al_rtl' -%}
-    {%- include plugins/al_rtl_html_attrs.liquid -%}
-  {%- else -%}
-    lang="{{ site.lang }}"
-  {%- endif -%}
-{%- endcapture -%}
-<html {{ html_attributes }}>
-  <!-- Head -->
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     {% if page.redirect %}
       {% if page.redirect == true %}
         {% assign redirect = site.baseurl | append: '/' %}
@@ -29,68 +13,41 @@
       {% endif %}
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
-    {% include head.liquid %}
-    <link rel="stylesheet" href="{{ "/assets/css/homepage.css" | relative_url | bust_file_cache }}">
+    {% assign full_name = site.first_name | append: ' ' | append: site.last_name %}
+    <title>{% if page.url == '/' %}{{ full_name }}{% else %}{{ page.title }} | {{ full_name }}{% endif %}</title>
+    <meta name="author" content="{{ full_name }}">
+    <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/img/' | append: site.icon | relative_url }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ full_name }}" href="{{ '/feed.xml' | relative_url }}">
     {% if page.research_blog %}
       <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url | bust_file_cache }}">
     {% endif %}
     {% if page.multiagent_blog %}
       <link rel="stylesheet" href="{{ '/assets/css/multiagent.css' | relative_url | bust_file_cache }}">
     {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
+    {% if page.math %}
+      <script src="{{ '/assets/al_math/js/mathjax-setup.js' | relative_url }}"></script>
+      <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+    {% endif %}
   </head>
-
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <!-- Header -->
-    {% include header.liquid %}
-
-    <!-- Content -->
-    <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
-        {% assign toc_collapse = page.toc.collapse | default: 'expanded' %}
-        {% assign toc_collapse_depth = page.toc.collapse_depth | default: '' %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav
-                id="toc-sidebar"
-                class="sticky-top toc toc-sidebar"
-                aria-label="Table of contents"
-                data-toc-collapse="{{ toc_collapse }}"
-                data-toc-collapse-depth="{{ toc_collapse_depth }}"
-              ></nav>
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav
-                id="toc-sidebar"
-                class="sticky-top toc toc-sidebar"
-                aria-label="Table of contents"
-                data-toc-collapse="{{ toc_collapse }}"
-                data-toc-collapse-depth="{{ toc_collapse_depth }}"
-              ></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-          </div>
-        {% endif %}
-      {% else %}
-        {{ content }}
-      {% endif %}
+  <body>
+    <div id="layout-content">
+      <nav id="site-nav" aria-label="Site">
+        {% assign nav_section = page.url | split: '/' | slice: 1 | first %}
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="current" aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/bio/' | relative_url }}"{% if nav_section == 'bio' %} class="current" aria-current="page"{% endif %}>Bio</a>
+        <a href="{{ '/blog/' | relative_url }}"{% if nav_section == 'blog' %} class="current" aria-current="page"{% endif %}>Blog</a>
+      </nav>
+      {{ content }}
+      <div id="footer">
+        <div id="footer-text">
+          Last updated {{ site.time | date: '%B %-d, %Y' }}.
+          {% if page.url != '/' %}<a href="{{ '/' | relative_url }}">{{ full_name }}</a>{% endif %}
+        </div>
+      </div>
     </div>
-
-    <!-- Footer -->
-    {% include footer.liquid %}
-
-    <!-- JavaScripts -->
-    {% include scripts.liquid %}
-    <script defer src="{{ "/assets/js/homepage.js" | relative_url | bust_file_cache }}"></script>
     {% if page.research_blog %}
       <script defer src="{{ '/assets/js/blog.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}

@@ -1,191 +1,135 @@
 ---
 layout: default
 ---
-<div class="post academic-home">
-  <div class="intro-grid">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ site.first_name }}
-        {{ site.last_name }}
-      </h1>
-      <p class="desc">{{ page.subtitle }}</p>
-    </header>
-    <article class="intro-copy">
-      {{ content | split: '<!-- research-background -->' | first }}
-    </article>
-    <aside class="portrait-column" aria-label="Photo and contact information">
-      <img class="portrait" src="{{ '/assets/img/chonghe-jiang.jpg' | relative_url }}" alt="Chonghe Jiang" width="768" height="1024">
-      <p class="portrait-credit">Photo: Hannah Y</p>
-      <a class="portrait-email" href="mailto:chonghej@mit.edu">chonghej@mit.edu</a>
-      <div class="profile-social">{% social_links %}</div>
-    </aside>
-  </div>
-  <section class="home-news" id="news" aria-labelledby="news-heading">
-    <div class="section-heading"><h2 id="news-heading">News</h2></div>
-    {% for news_group in (1..2) %}
-      {% if news_group == 1 %}
-        {% assign news_items = site.data.news | slice: 0, 6 %}
-      {% else %}
-        {% assign news_items = site.data.news | slice: 6, 1000 %}
-        {% if news_items.size > 0 %}
-          <details class="news-archive">
-            <summary>
-              <span class="news-show">Show {{ news_items.size }} earlier updates</span><span class="news-hide">Hide earlier updates</span>
-            </summary>
-        {% endif %}
-      {% endif %}
-      {% if news_items.size > 0 %}
-        <ul class="home-news-list">
-          {% for item in news_items %}
-            {% assign display_date = item.date %}
-            {% if item.date.size == 7 %}{% assign display_date = item.date | append: '-01' %}{% endif %}
-            <li>
-              <time datetime="{{ item.date }}">{{ display_date | date: '%b %Y' }}</time>
-              <div class="home-news-copy">{{ item.text | markdownify }}</div>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-      {% if news_group == 2 and news_items.size > 0 %}</details>{% endif %}
-    {% endfor %}
-  </section>
-  <section class="selected-work" id="research" aria-labelledby="research-heading">
-    <div class="section-heading">
-      <h2 id="research-heading">Research</h2>
-      <a href="https://scholar.google.com/citations?user=KfuBD5kAAAAJ" target="_blank" rel="noopener"
-        >Google Scholar <span aria-hidden="true">↗</span></a
-      >
-    </div>
-    <aside class="research-story" aria-label="Research background">
-      {{ content | split: '<!-- research-background -->' | last }}
-    </aside>
-    <p class="publication-note">* Equal contribution.</p>
-    <div class="research-controls" hidden>
-      <div class="research-filter-heading">
-        <span>Explore by research direction</span>
-        <button type="button" class="research-all" data-research-filter="all" aria-pressed="true">Show all</button>
-      </div>
-      <div class="research-directions" role="group" aria-label="Filter publications by research direction">
-        {% for category in site.data.research_categories %}
-          <button type="button" class="research-direction" data-research-filter="{{ category.id }}" aria-pressed="false">
-            <span class="direction-title">{{ category.title }}</span>
-            <span class="direction-subtitle">{{ category.subtitle }}</span>
-          </button>
-        {% endfor %}
-      </div>
-    </div>
-    {% for category in site.data.research_categories %}
-      <section class="paper-category" data-research-category="{{ category.id }}" aria-labelledby="selected-{{ category.id }}">
-        <h3 class="paper-category-title" id="selected-{{ category.id }}">
-          {{ category.title -}}
-          {%- if category.id == 'self_improving' %}
-            <span class="category-subtitle">(Self-Improving Agents)</span>
-          {%- endif %}
-        </h3>
-        {% for group in category.groups %}
-          <section
-            class="paper-group"
-            data-paper-group="{{ group.id }}"
-            {% if group.title %}
-              aria-labelledby="group-{{ group.id }}"
-            {% endif %}
-          >
-            {% if group.title %}
-              <h4 class="paper-group-title" id="group-{{ group.id }}">{{ group.title }}</h4>
-            {% endif %}
-            <div class="paper-list">
-              {% assign group_papers = site.data.publications | where: 'group', group.id %}
-              {% for paper in group_papers %}
-                <article
-                  class="paper-row{% unless paper.figure %} paper-row-text{% endunless %}"
-                  id="featured-{{ paper.key }}"
-                  {% if paper.working %}
-                    data-working-paper
-                  {% endif %}
-                >
-                  {% if paper.figure %}
-                    <button
-                      class="paper-figure"
-                      type="button"
-                      data-figure-title="{{ paper.figure_alt | escape }}"
-                      aria-label="Enlarge figure for {{ paper.short_title | escape }}"
-                    >
-                      <span class="figure-viewport"
-                        ><img src="{{ paper.figure | relative_url | bust_file_cache }}" alt="{{ paper.figure_alt | escape }}" loading="lazy"
-                      ></span>
-                      <span class="figure-footer" aria-hidden="true"
-                        ><span class="figure-name">{{ paper.short_title }}</span><span class="figure-hint">↗</span></span
-                      >
-                    </button>
-                  {% endif %}
-                  <div class="paper-text">
-                    {% if paper.focus %}
-                      <p class="paper-focus">{{ paper.focus }}</p>
-                    {% endif %}
-                    <h5>
-                      {% if paper.url -%}
-                        <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a>
-                      {%- else -%}
-                        {{- paper.title -}}
-                      {%- endif %}
-                    </h5>
-                    <div class="paper-authors">
-                      {% if paper.collaborators %}
-                        With {{ paper.collaborators | join: ', ' }}.
-                      {% endif %}
-                      {% for author in paper.authors limit: 6 %}
-                        {% if author contains 'Chonghe Jiang' -%}
-                          <strong>{{ author }}</strong>
-                        {%- else -%}
-                          {{- author -}}
-                        {%- endif -%}
-                        {%- unless forloop.last %}, {% endunless %}
-                      {% endfor %}
-                      {% if paper.authors.size > 6 %}
-                        <details class="remaining-authors">
-                          <summary>and {{ paper.authors.size | minus: 6 }} more authors</summary>
-                          <span>
-                            {%- for author in paper.authors offset: 6 -%}
-                              {% if author contains 'Chonghe Jiang' -%}
-                                <strong>{{ author }}</strong>
-                              {%- else %}
-                                {{- author -}}
-                              {% endif %}
-                              {%- unless forloop.last %}, {% endunless -%}
-                            {%- endfor -%}
-                          </span>
-                        </details>
-                      {% endif %}
-                    </div>
-                    <p class="paper-venue">{{ paper.venue }}</p>
-                    {% if paper.award %}
-                      <p class="paper-award">{{ paper.award }}</p>
-                    {% endif %}
-                    {% if paper.description %}
-                      <p class="paper-description">{{ paper.description }}</p>
-                    {% endif %}
-                    {% if paper.url or paper.code %}
-                      <div class="paper-links">
-                        {% if paper.url -%}
-                          <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.link_label | default: 'paper' | escape }}</a>
-                        {%- endif %}
-                        {% if paper.code -%}
-                          <a href="{{ paper.code }}" target="_blank" rel="noopener">code</a>
-                        {%- endif %}
-                      </div>
-                    {% endif %}
-                  </div>
-                </article>
-              {% endfor %}
-            </div>
-          </section>
-        {% endfor %}
-      </section>
-    {% endfor %}
-  </section>
+{%- assign scholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.socials.scholar_userid -%}
+<div id="toptitle">
+  <h1>{{ site.first_name }} {{ site.last_name }}</h1>
 </div>
-<dialog class="figure-dialog" aria-label="Publication figure">
-  <button type="button" class="figure-close" aria-label="Close figure">×</button>
-  <img alt="">
-  <p class="figure-caption"></p>
-</dialog>
+<table class="imgtable">
+  <tr>
+    <td>
+      <img class="portrait" src="{{ '/assets/img/chonghe-jiang.jpg' | relative_url }}" alt="Chonghe Jiang" width="150">
+    </td>
+    <td align="left">
+      <p>
+        <span class="profile-name">{{ site.first_name }} {{ site.last_name }}</span><br>
+        <br>
+        PhD Student<br>
+        <a href="https://idss.mit.edu/">Institute for Data, Systems, and Society (IDSS)</a><br>
+        <a href="https://www.mit.edu/">Massachusetts Institute of Technology</a><br>
+        <br>
+        Email: chonghej (<a href="mailto:chonghej@mit.edu">at</a>) mit.edu<br>
+        [<a href="{{ scholar_url }}">Google Scholar</a>]
+        [<a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>]
+        [<a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>]
+        [<a href="{{ '/bio/' | relative_url }}">Bio</a>]
+      </p>
+    </td>
+  </tr>
+</table>
+
+<h2 id="about">About Me</h2>
+<div class="home-copy">
+  {{ content | split: '<!-- research-background -->' | first }}
+</div>
+
+<h2 id="research-overview">Research</h2>
+<div class="home-copy">
+  {{ content | split: '<!-- research-background -->' | last }}
+</div>
+
+<h2 id="news">News</h2>
+{%- assign recent_news = site.data.news | slice: 0, 6 -%}
+{%- assign earlier_news = site.data.news | slice: 6, 1000 -%}
+<ul class="news-list">
+  {% for item in recent_news %}
+    {% assign display_date = item.date %}
+    {% if item.date.size == 7 %}{% assign display_date = item.date | append: '-01' %}{% endif %}
+    <li><span class="news-date">[{{ display_date | date: '%b %Y' }}]</span> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+  {% endfor %}
+</ul>
+{% if earlier_news.size > 0 %}
+  <details class="news-archive">
+    <summary>Show {{ earlier_news.size }} earlier updates</summary>
+    <ul class="news-list">
+      {% for item in earlier_news %}
+        {% assign display_date = item.date %}
+        {% if item.date.size == 7 %}{% assign display_date = item.date | append: '-01' %}{% endif %}
+        <li><span class="news-date">[{{ display_date | date: '%b %Y' }}]</span> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+{% endif %}
+
+<h2 id="research">Selected Publications [<a href="{{ scholar_url }}">Google Scholar</a>]</h2>
+{%- assign home_papers = site.data.publications | where_exp: 'p', 'p.working != true' | where_exp: 'p', 'p.hide_on_home != true' | sort: 'date' | reverse -%}
+<div class="pub-toolbar">
+  <span class="pub-view" role="group" aria-label="Order publications">
+    Sort by:
+    <button type="button" data-view="year" aria-pressed="true">year</button> |
+    <button type="button" data-view="topic" aria-pressed="false">topic</button>
+  </span>
+  <span class="pub-note">* equal contribution</span>
+</div>
+
+<div class="pub-view-panel" data-panel="year">
+  {%- assign pub_years = home_papers | map: 'year' | uniq | sort | reverse -%}
+  {% for year in pub_years %}
+    <h3 class="pub-year">{{ year }}</h3>
+    {% assign year_papers = home_papers | where: 'year', year %}
+    {% for paper in year_papers %}
+      {% include pub-entry.liquid anchor=true %}
+    {% endfor %}
+  {% endfor %}
+</div>
+
+<div class="pub-view-panel" data-panel="topic" hidden>
+  {% for category in site.data.research_categories %}
+    {% unless category.id == 'working_papers' %}
+      {% assign topic_papers = home_papers | where: 'category', category.id %}
+      <h3 class="pub-year">{{ category.title }}</h3>
+      {% for paper in topic_papers %}
+        {% include pub-entry.liquid %}
+      {% endfor %}
+    {% endunless %}
+  {% endfor %}
+</div>
+
+<h2 id="working-papers">Working Papers</h2>
+{% assign working_papers = site.data.publications | where: 'working', true | sort: 'date' | reverse %}
+<div class="pub-view-panel">
+  {% for paper in working_papers %}
+    {% include pub-entry.liquid anchor=true %}
+  {% endfor %}
+</div>
+
+<h2 id="blog">Blog</h2>
+<ul class="post-list">
+  {% for post in site.posts %}
+    <li>
+      <p><a href="{{ post.url | relative_url }}">{{ post.title }}</a>, <i>{{ post.date | date: '%b %Y' }}</i><br>
+      {{ post.description }}</p>
+    </li>
+  {% endfor %}
+</ul>
+<script>
+  (() => {
+    const buttons = [...document.querySelectorAll(".pub-view [data-view]")];
+    const panels = [...document.querySelectorAll(".pub-view-panel[data-panel]")];
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== button.dataset.view));
+      }),
+    );
+  })();
+  document.querySelectorAll(".more-authors-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const rest = button.previousElementSibling;
+      rest.hidden = !rest.hidden;
+      const collapsed = rest.previousElementSibling;
+      if (collapsed && collapsed.classList.contains("authors-collapsed")) collapsed.hidden = !rest.hidden;
+      button.textContent = rest.hidden ? button.dataset.more : button.dataset.less;
+    });
+  });
+</script>

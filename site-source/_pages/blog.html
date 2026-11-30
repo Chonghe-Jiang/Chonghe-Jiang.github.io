@@ -8,12 +8,11 @@ nav_order: 3
 research_blog: true
 ---
 
-<section class="writing-index" aria-labelledby="writing-title">
-  <header class="writing-header">
-    <p class="essay-eyebrow">Notes from research</p>
-    <h1 id="writing-title">Writing</h1>
-    <p>Notes on papers and research ideas.</p>
-  </header>
+<div class="writing-index">
+  <div id="toptitle">
+    <h1>Blog</h1>
+    <div id="subtitle">Notes on papers and research ideas.</div>
+  </div>
   {% assign writing_posts = '' | split: ',' %}
   {% for series in site.data.writing_series %}
     {% assign entries = site.posts | where: 'series', series.id | sort: 'series_order' %}
@@ -21,13 +20,12 @@ research_blog: true
   {% endfor %}
   {% assign standalone_posts = site.posts | where_exp: 'post', 'post.series == nil' | sort: 'title' %}
   {% assign writing_posts = writing_posts | concat: standalone_posts %}
-  {% for post in writing_posts %}
-  <article class="writing-card" aria-labelledby="writing-post-{{ forloop.index }}">
-    <div class="writing-card-copy">
-      <h2 id="writing-post-{{ forloop.index }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      <p>{{ post.description }}</p>
-      <a class="essay-read" href="{{ post.url | relative_url }}">Read the article <span aria-hidden="true">→</span></a>
-    </div>
-  </article>
-  {% endfor %}
-</section>
+  <ul class="post-list">
+    {% for post in writing_posts %}
+      <li>
+        <p><a href="{{ post.url | relative_url }}"><b>{{ post.title }}</b></a><br>
+        <i>{{ post.date | date: '%B %-d, %Y' }}</i> · {{ post.description }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

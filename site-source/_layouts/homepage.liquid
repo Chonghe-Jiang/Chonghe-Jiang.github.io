@@ -32,11 +32,12 @@ layout: default
 <div class="home-copy">
   {{ content | split: '<!-- research-background -->' | first }}
 </div>
-
-<h2 id="research-overview">Research</h2>
-<div class="home-copy">
-  {{ content | split: '<!-- research-background -->' | last }}
-</div>
+<details class="research-more" id="research-overview">
+  <summary>More about my research path</summary>
+  <div class="home-copy">
+    {{ content | split: '<!-- research-background -->' | last }}
+  </div>
+</details>
 
 <h2 id="news">News</h2>
 {%- assign recent_news = site.data.news | slice: 0, 6 -%}

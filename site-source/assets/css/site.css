@@ -217,6 +217,20 @@ details.news-archive {
   margin-bottom: 0.8em;
 }
 
+details.research-more {
+  margin: -0.3em 0 0.8em;
+}
+
+details.research-more summary {
+  cursor: pointer;
+  color: var(--jd-link);
+  font-size: 0.95em;
+}
+
+details.research-more[open] summary {
+  margin-bottom: 0.5em;
+}
+
 details.news-archive summary {
   cursor: pointer;
   color: var(--jd-link);

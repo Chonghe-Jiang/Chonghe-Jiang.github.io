@@ -73,6 +73,7 @@
   url: https://arxiv.org/abs/2502.04043
   figure: /assets/img/papers/probelowrank.png
   figure_alt: "FLORAIN geometry: constructing desirable activation targets using global and question-specific directions."
+  code: https://github.com/nguyenngocbaocmt02/EFI
   group: optimization_for_llm
 - key: alphaopt
   date: "2025-10-21"

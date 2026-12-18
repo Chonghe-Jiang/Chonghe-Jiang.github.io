@@ -38,7 +38,7 @@ Grade: 4.85/5.0 (1/53)</p></li>
 <h2 id="service">Professional Service</h2>
 <ul>
 <li><p>Review for Journals: Transactions on Machine Learning Research (TMLR), Journal of Computational and Graphical Statistics (JCGS), IEEE Signal Processing Letters, IISE Transactions</p></li>
-<li><p>Review for Conferences: ICML, ICLR, AISTATS, NeurIPS, KDD, AAAI, STOC</p></li>
+<li><p>Review for Conferences: ICML, ICLR, AISTATS, NeurIPS, CVPR, KDD, AAAI, STOC</p></li>
 </ul>
 
 <h2 id="talks">Talks</h2>

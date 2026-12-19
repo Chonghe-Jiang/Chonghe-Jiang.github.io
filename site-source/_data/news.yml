@@ -1,5 +1,10 @@
 # Newest first. Dates use only the precision supported by the source.
 # Personal milestones were confirmed by Chonghe on 2026-10-28.
+- date: "2026-12-14"
+  kind: feature
+  text: >-
+    [FrontierOR](https://arxiv.org/abs/2605.25246) is featured in the NVIDIA Technical Blog: [Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt](https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/).
+  source: https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/
 - date: "2026-11-21"
   kind: challenge
   text: >-
